@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludo Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #eaeaea; }
+        .board { width: 800px; height: 800px; position: relative; margin: auto; }
+        .field { width: 20%; height: 20%; position: absolute; border: 1px solid #000; }
+        .pawn { width: 40px; height: 40px; border-radius: 50%; position: absolute; }
+        .dice { font-size: 50px; text-align: center; cursor: pointer; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <h1>Ludo Game</h1>
+    <div class="board">
+        <!-- Ludo Fields -->
+        <div class="field" style="top: 0; left: 0;"></div>
+        <div class="field" style="top: 0; left: 20%;"></div>
+        <div class="field" style="top: 0; left: 40%;"></div>
+        <div class="field" style="top: 0; left: 60%;"></div>
+        <div class="field" style="top: 0; left: 80%;"></div>
+        <div class="field" style="top: 20%; left: 0;"></div>
+        <div class="field" style="top: 20%; left: 20%;"></div>
+        <div class="field" style="top: 20%; left: 40%;"></div>
+        <div class="field" style="top: 20%; left: 60%;"></div>
+        <div class="field" style="top: 20%; left: 80%;"></div>
+        <div class="field" style="top: 40%; left: 0;"></div>
+        <div class="field" style="top: 40%; left: 20%;"></div>
+        <div class="field" style="top: 40%; left: 40%;"></div>
+        <div class="field" style="top: 40%; left: 60%;"></div>
+        <div class="field" style="top: 40%; left: 80%;"></div>
+        <div class="field" style="top: 60%; left: 0;"></div>
+        <div class="field" style="top: 60%; left: 20%;"></div>
+        <div class="field" style="top: 60%; left: 40%;"></div>
+        <div class="field" style="top: 60%; left: 60%;"></div>
+        <div class="field" style="top: 60%; left: 80%;"></div>
+        <div class="field" style="top: 80%; left: 0;"></div>
+        <div class="field" style="top: 80%; left: 20%;"></div>
+        <div class="field" style="top: 80%; left: 40%;"></div>
+        <div class="field" style="top: 80%; left: 60%;"></div>
+        <div class="field" style="top: 80%; left: 80%;"></div>
+    </div>
+    <div class="dice">
+        <button onclick="rollDice()">🎲 Roll Dice</button>
+        <p id="diceResult" class="hidden"></p>
+    </div>
+    <script>
+        let players = []; 
+        let currentPlayer = 0; 
+        let gameData = JSON.parse(localStorage.getItem('ludoGame')) || {};
+
+        function rollDice() {
+            let result = Math.floor(Math.random() * 6) + 1;
+            document.getElementById('diceResult').innerText = result;
+            document.getElementById('diceResult').classList.remove('hidden');
+            movePawn(result);
+            saveProgress();
+        }
+
+        function movePawn(steps) {
+            // Logic for moving pawn based on roll
+            console.log('Moving pawn', players[currentPlayer], 'by', steps);
+            // Add movement logic here
+        }
+
+        function saveProgress() {
+            localStorage.setItem('ludoGame', JSON.stringify(gameData));
+        }
+
+        // Load previous game progress when the page loads
+        window.onload = () => {
+            // Load existing game data here
+        };
+    </script>
+</body>
+</html>
